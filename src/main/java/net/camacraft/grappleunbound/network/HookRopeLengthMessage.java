@@ -50,6 +50,9 @@ public class HookRopeLengthMessage extends BaseMessageServer {
 		if (hook.shootingEntityID != player.getId()) {
 			return;
 		}
+		if (!Double.isFinite(this.ropeLength)) {
+			return;
+		}
 		double max = hook.customization.maxlen + GrappleConfig.getConf().grapplinghook.other.rope_snap_buffer;
 		hook.r = Math.max(1.0, Math.min(max, this.ropeLength));
 		// mirrored to all clients for the rope stretch tint

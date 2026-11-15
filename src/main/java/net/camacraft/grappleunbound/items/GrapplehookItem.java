@@ -116,6 +116,9 @@ public class GrapplehookItem extends Item implements KeypressItem {
 		return false;
 	}
 
+	/** The hook as Camafy's match policies know it ({@code MatchPolicies.mayUse}): a host may refuse it to a player. */
+	public static final net.minecraft.resources.ResourceLocation MECHANIC = new net.minecraft.resources.ResourceLocation("grappleunbound", "grapple");
+
 	@Override
 	public void onCustomKeyDown(ItemStack stack, Player player, KeypressItem.Keys key, boolean ismainhand) {
 		if (player.level().isClientSide) {
@@ -132,6 +135,12 @@ public class GrapplehookItem extends Item implements KeypressItem {
 				}
 			}
 		} else {
+			// A host's rules may switch the hook off for this player (a minigame without grappling hooks, asked
+			// through Camafy's match policies): nothing is thrown, and a hook that is still out comes back.
+			if (player instanceof ServerPlayer asking && !net.camacraft.camafy.minigame.MatchPolicies.mayUse(asking, MECHANIC)) {
+				detachBoth(player);
+				return;
+			}
 	    	GrappleCustomization custom = this.getCustomization(stack);
 
 			if (key == KeypressItem.Keys.THROWBOTH || (!custom.doublehook && (key == KeypressItem.Keys.THROWLEFT || key == KeypressItem.Keys.THROWRIGHT))) {

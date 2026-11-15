@@ -91,11 +91,16 @@ public class PlayerMovementMessage extends BaseMessageServer {
 		}
 		Vec displacement = new Vec(this.x, this.y, this.z).sub(Vec.positionVec(referencedPlayer));
 		if (displacement.length() > MAX_DISPLACEMENT_PER_MESSAGE) {
-			GrappleMod.LOGGER.warn("Ignoring implausible movement packet from {} (displacement {})",
+			// said at debug only: a line per packet was a way to fill the server's log
+			GrappleMod.LOGGER.debug("Ignoring implausible movement packet from {} (displacement {})",
 					referencedPlayer.getScoreboardName(), displacement.length());
 			return;
 		}
 		if (new Vec(this.mx, this.my, this.mz).length() > MAX_SPEED_PER_TICK) {
+			return;
+		}
+		// only from a player with a hook out or the mod's gear, within a tick's reach, and not into or through blocks
+		if (!net.camacraft.grappleunbound.server.MovementGate.admit(referencedPlayer, this.x, this.y, this.z)) {
 			return;
 		}
 

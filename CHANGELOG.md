@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+### A host can switch the hook off for a player
+
+- **Before a hook is thrown the server asks Camafy's match policies** (`MatchPolicies.mayUse(player, grappleunbound:grapple)`, in `GrapplehookItem.onCustomKeyDown`): a host with rules about it (Game Start 0.2's per-game rule `grappling`) answers no, nothing is thrown and a hook that is still out comes back. Without such a host nothing changes. Needs the Camafy that has `MatchPolicy.mayUse` (0.1.92): `camafy_version` must be raised to it.
+
+### The server checks what a grappling client tells it (1.0.3, 2026-11-11)
+
+The client simulates a swing, a launch or a wall run and tells the server where it put the player. The server set that position with no question asked, so any client could send the message with nothing of this mod in its hands and fly, cross walls and cover sixteen blocks with every packet.
+- **A move is taken only** (`server.MovementGate`) from a player the server has a hook out for or who carries something of this mod (an item in a hand, armour of the mod or with one of its enchantments), or did within the last ten seconds; within sixteen blocks a server tick, all its messages together; and, where the player's gravity is the plain world's, to a place the player's box fits and reached without its middle crossing a block. A move that is not taken is dropped, and the vanilla move packet beside it is judged by the game as any other.
+- **Ending a grapple** acts on the sender alone: the message named any entity, and a client ended another player's swing, reset any entity's fall and grew the server's hook table with every id it sent. Only hooks the sender threw are removed, and a message carries sixteen hook ids at most.
+- **Numbers that are none** (NaN, infinity) are refused for a rope's length and for every customization value; they passed every minimum and maximum.
+- The "implausible movement packet" line is logged at debug: a line per packet was a way to fill the log.
+- Harness `harden_packets` (the main pack): empty hands move nobody, a hook in hand moves through free air, not into or past a wall, and no further than sixteen blocks a tick.
+
 ### Zero and low gravity (VS Genesis, Ad Astra, Gravity Unbound)
 
 Camafy 0.1.7's `Gravity.strength` is the real local gravity, so the rope's gravity step is already 0 in VS Genesis's space and Ad Astra's orbits (a swing there is a tether, not a pendulum) and a sixth on the Moon. On top of that:

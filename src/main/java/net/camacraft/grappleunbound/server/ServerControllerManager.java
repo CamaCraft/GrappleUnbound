@@ -38,10 +38,9 @@ public class ServerControllerManager {
 		
 		for (int hookEntityId : hookEntityIds) {
 	      	Entity grapple = world.getEntity(hookEntityId);
-	  		if (grapple instanceof GrapplehookEntity) {
+	      	// only the hooks this player threw (the ids are the client's word)
+	  		if (grapple instanceof GrapplehookEntity && ((GrapplehookEntity) grapple).shootingEntityID == id) {
 	  			((GrapplehookEntity) grapple).removeServer();
-	  		} else {
-	
 	  		}
 		}
   		

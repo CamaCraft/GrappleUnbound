@@ -264,6 +264,8 @@ public class GrappleCustomization {
 	}
 	
 	public void setDouble(String option, double d) {
+		// a number that is none (a client's NaN passes every min and max) leaves the option as it was
+		if (!Double.isFinite(d)) {return;}
 		if (option.equals("maxlen")) {this.maxlen = d;}
 		else if (option.equals("hookgravity")) {this.hookgravity = d;}
 		else if (option.equals("throwspeed")) {this.throwspeed = d;}

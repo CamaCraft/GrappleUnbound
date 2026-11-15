@@ -43,6 +43,10 @@ public class GrappleEndMessage extends BaseMessageServer {
     	this.entityId = buf.readInt();
     	int size = buf.readInt();
     	this.hookEntityIds = new HashSet<Integer>();
+    	// a player has a hook or two out; a longer list is not this mod's client
+    	if (size < 0 || size > MAX_HOOKS) {
+    		return;
+    	}
     	for (int i = 0; i < size; i++) {
     		this.hookEntityIds.add(buf.readInt());
     	}
@@ -56,15 +60,18 @@ public class GrappleEndMessage extends BaseMessageServer {
     	}
     }
 
+    /** The most hook ids one message may carry. */
+    private static final int MAX_HOOKS = 16;
+
     public void processMessage(NetworkEvent.Context ctx) {
-		int id = this.entityId;
-		
 		ServerPlayer player = ctx.getSender();
 		if (player == null) {
 			return;
 		}
 		Level w = player.level();
-		
-		ServerControllerManager.receiveGrappleEnd(id, w, this.hookEntityIds);
+
+		// the sender's own grapple, whatever id the message names (1.0.3): with the message's id a client ended any
+		// player's swing, reset any entity's fall and grew the server's hook table by every id it sent
+		ServerControllerManager.receiveGrappleEnd(player.getId(), w, this.hookEntityIds);
     }
 }
