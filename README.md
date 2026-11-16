@@ -12,7 +12,7 @@ pulls away.
 
 - Minecraft 1.20.1, Forge 47.4+
 - [Cloth Config API (Forge)](https://www.curseforge.com/minecraft/mc-mods/cloth-config-forge), required
-- Camafy (the shared library of the CamaCraft mods), required
+- [Camafy](https://www.curseforge.com/minecraft/mc-mods/camafy) 0.1.93 or newer (the shared library of the CamaCraft mods), required
 - [Valkyrien Skies 2](https://modrinth.com/mod/valkyrien-skies) 2.4.11 or newer 2.4.x, **optional**;
   everything works without it, ship integration activates when it's installed (VS itself requires
   Kotlin for Forge)
@@ -29,6 +29,22 @@ The mod id changed from `grapplemod` to `grappleunbound`.
   on the first start.
 - **Key binds reset once**: the key names are namespaced now (`key.grappleunbound.*`), so rebind
   any you had changed.
+
+## Servers and minigames
+
+- **The server checks what a grappling client reports.** A swing, launch or wall run is simulated on the client, which
+  tells the server where it put the player. The server takes such a move only from a player who has a hook out or
+  carries something of this mod (or did within the last ten seconds), never into or through a wall and never more than
+  sixteen blocks a tick; ending a grapple acts on the sender's own hooks only; numbers that aren't numbers are refused.
+- **A host can switch the hook off for a player.** Before a hook is thrown the server asks Camafy's match policies
+  (`grappleunbound:grapple`); a minigame host such as Game Start answers from its rules (Game Start's `grappling` rule).
+
+## Zero and low gravity
+
+The rope's pull follows the local gravity Camafy reports (VS Genesis' space, Ad Astra's orbits and planets, Gravity
+Unbound's fields): a swing in space is a tether, not a pendulum; any rope can be climbed there, the slow key brakes in
+every direction and the jump key lets go; the hook's flight drops by the local gravity; on a light ship a rope pulls
+with the player's weight at that gravity.
 
 ## Valkyrien Skies integration notes
 
