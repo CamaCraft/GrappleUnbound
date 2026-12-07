@@ -1,90 +1,38 @@
-# Grapple Unbound: Grappling Hook Mod with Valkyrien Skies Compatibility
+# Grapple Unbound
 
-A fork of [yyon's Grappling Hook Mod](https://github.com/yyon/grapplemod), by way of its 1.20.1
-port *Grappling Hook Mod: Reforged*, for **Forge 1.20.1**, with compatibility for
-**[Valkyrien Skies 2](https://valkyrienskies.org/)** (2.4.x). Formerly **GrappleVS**.
+Grappling hooks, ender staffs, wall running and long fall boots for Forge 1.20.1, working with Valkyrien Skies ships: hooks attach to ships, track them as they move and turn, wrap their rope round hulls and terrain, and pay out rope when a hooked ship pulls away. A fork of [yyon's Grappling Hook Mod](https://github.com/yyon/grapplemod) by way of its 1.20.1 port Grappling Hook Mod: Reforged; formerly GrappleVS. Both sides. GPL-3.0.
 
-Grappling hooks can attach to VS ships, track them as they move and rotate, wrap their rope around
-ship hulls (and around terrain while hooked to a moving ship), and pay out rope when a hooked ship
-pulls away.
+## Install
 
-## Requirements
+The jar into `mods` on the server and every client, with [Cloth Config API](https://www.curseforge.com/minecraft/mc-mods/cloth-config-forge) `[11,12)` and [Camafy](https://github.com/Camawama/Camafy) 0.1.93 or later (below 0.2), both mandatory. Valkyrien Skies 2.4.11 or later 2.4.x is optional: everything works without it, and the ship integration wakes up when it is installed. Config: `config/grappleunbound.toml` (Cloth Config; also a screen in the mod list).
 
-- Minecraft 1.20.1, Forge 47.4+
-- [Cloth Config API (Forge)](https://www.curseforge.com/minecraft/mc-mods/cloth-config-forge), required
-- [Camafy](https://www.curseforge.com/minecraft/mc-mods/camafy) 0.1.93 or newer (the shared library of the CamaCraft mods), required
-- [Valkyrien Skies 2](https://modrinth.com/mod/valkyrien-skies) 2.4.11 or newer 2.4.x, **optional**;
-  everything works without it, ship integration activates when it's installed (VS itself requires
-  Kotlin for Forge)
+**Coming from GrappleVS** (mod id `grapplemod`): worlds carry over (every `grapplemod:*` entry is remapped to `grappleunbound:*` when the world loads), `config/grapplemod.toml` is moved to `config/grappleunbound.toml` on the first start, and the key binds reset once (`key.grappleunbound.*`).
 
-## Coming from GrappleVS
+## Features
 
-The mod id changed from `grapplemod` to `grappleunbound`.
+### Hooks and upgrades
+The Grappling Hook, its upgrades on a Grappling Hook Modifier block (rope, swing, hook thrower, motor, smart motor, double hook, magnet, forcefield, rocket, ender staff, limits; smithing-style), the Ender Grappling Hook, the Magnetic Grappling Hook and Forcefield, Motorized and Rocket hooks, the Ender Staff, Long Fall Boots and Wallrunning Boots; the enchantments Wall Running, Double Jump and Sliding. Config `grappling_hook` (rope, thrower, motor, swing, ender staff, forcefield, magnet, double hook, rocket), `long_fall_boots`, `ender_staff`, `enchantments` (`wallrun`, `double_jump`, `slide`).
 
-- **Worlds carry over.** Everything a world saved under `grapplemod:*` (hooks and upgrade items,
-  long fall boots, the modifier block and its block entity, the enchantments) is remapped to
-  `grappleunbound:*` when the world loads. Forge still mentions the missing `grapplemod` mod in the
-  log once.
-- **The config carries over.** `config/grapplemod.toml` is moved to `config/grappleunbound.toml`
-  on the first start.
-- **Key binds reset once**: the key names are namespaced now (`key.grappleunbound.*`), so rebind
-  any you had changed.
+### Keys
+Throw left and right (`leftthrow`, `rightthrow`, `boththrow`), climb (`climb`, `climbup`, `climbdown`), slow, jump and detach, motor on and off, rocket, ender launch, slide, hook config (`hookconfig`; the default collides with Full Stop's F3+V and Nice Catch's old cut-line key).
 
-## Servers and minigames
+### Valkyrien Skies
+Hook attachment points and rope bend points on ships are kept in ship-local coordinates and re-projected every tick; the rope's collision sees a ship at its current pose on both sides and measures each sweep in the frame of what it hit, so a rope hooked to a moving ship wraps round terrain and hulls like one hooked to a block; a hooked ship moving away pays out rope up to the hook's maximum before it snaps; a ship that unloads detaches the hook after a few seconds; hook impacts push ships at the hit point (`hook_ship_impulse`, `hook_ship_pull_force`, `hook_ship_anchor_mass`). Valkyrien Skies is reached only through Camafy.
 
-- **The server checks what a grappling client reports.** A swing, launch or wall run is simulated on the client, which
-  tells the server where it put the player. The server takes such a move only from a player who has a hook out or
-  carries something of this mod (or did within the last ten seconds), never into or through a wall and never more than
-  sixteen blocks a tick; ending a grapple acts on the sender's own hooks only; numbers that aren't numbers are refused.
-- **A host can switch the hook off for a player.** Before a hook is thrown the server asks Camafy's match policies
-  (`grappleunbound:grapple`); a minigame host such as Game Start answers from its rules (Game Start's `grappling` rule).
+### Zero and low gravity
+The rope's pull follows the local gravity Camafy reports (VS Genesis' space, Ad Astra's planets, Gravity Unbound's fields): a swing in space is a tether, any rope can be climbed there, the slow key brakes in every direction and the jump key lets go; the hook's flight drops by the local gravity; on a light ship a rope pulls with the player's weight at that gravity.
 
-## Zero and low gravity
+### Servers and minigames
+A swing, launch or wall run is simulated on the client, which tells the server where it put the player; the server takes such a move only from a player who has a hook out or carries something of this mod (or did within ten seconds), never into or through a wall and never more than sixteen blocks a tick; ending a grapple acts on the sender's own hooks only; numbers that aren't numbers are refused. A host can switch the hook off for a player through Camafy's match policies (`grappleunbound:grapple`; Game Start's `grappling` rule). The hook claims the player's `MOTION` through Camafy's `PhysicsOwnership` while it moves them.
 
-The rope's pull follows the local gravity Camafy reports (VS Genesis' space, Ad Astra's orbits and planets, Gravity
-Unbound's fields): a swing in space is a tether, not a pendulum; any rope can be climbed there, the slow key brakes in
-every direction and the jump key lets go; the hook's flight drops by the local gravity; on a light ship a rope pulls
-with the player's weight at that gravity.
+## Configuration
 
-## Valkyrien Skies integration notes
+`config/grappleunbound.toml`: `grappling_hook` (the per-hook customisation ranges and defaults; `blocks`: `grapplingBlocks`, `grapplingNonBlocks`, `grappleBreakBlocks`; `other`: `hookaffectsentities`, `rope_snap_buffer`, `default_durability`, `rope_jump_power`, `climb_speed`, `hook_entity_damage`, the ship keys, `hook_release_distance`), `long_fall_boots` (`longfallbootsrecipe`), `ender_staff` (`ender_staff_strength`, `ender_staff_recharge`), `enchantments` (`wall_jump_up`, `wallrun_speed`, `doublejumpforce`, `slidingjumpforce`, the rarities), `other` (`override_allowflight`, `airstrafe_max_speed`), and the client's `camera` and `sounds`.
 
-- Hook attachment positions and rope bend points on ships are stored in ship-local coordinates and
-  re-projected every tick, so ropes follow moving/rotating ships.
-- The rope's collision checks see a ship at its current game-tick pose, on the client as well as
-  the server, and measure each sweep in the frame of whatever the rope hit (the world, or one ship),
-  so ropes hooked to a moving ship wrap around terrain and hulls the same as ropes hooked to a block.
-- If a hooked ship moves away, rope is paid out up to the hook's max rope length before the rope snaps.
-- If the ship a hook is attached to unloads or is deleted, the hook detaches after a few seconds.
-- Rope-bend math uses the ship's current transform, so wrapping and unwrapping work on ships at
-  any rotation, and ships moving or rotating into a stationary rope catch it.
-- Hook impacts apply a small impulse to ships at the hit point (configurable: `hook_ship_impulse`).
+## Building and testing
 
-## Setup for Developing
+Java 17, Forge 1.20.1, **Gradle 7.5**: `./gradlew build` after Camafy's `./gradlew publishToMavenLocal`; the build also runs the headless rope tests in `src/test` (`./gradlew test` alone). `./gradlew runClient` for a dev client. The manual checklist is the `Testing` file, with a Valkyrien Skies section; `CODEBASE_AUDIT.md` the audit the 1.0.x fixes answered.
 
-1. Clone this repository
-2. `./gradlew build` (standard [Forge development setup](https://docs.minecraftforge.net/en/1.20.1/gettingstarted/));
-   this also runs the headless rope tests in `src/test` (`./gradlew test` on its own)
-3. `./gradlew runClient` to test in-game
+## Upstream, credits and licence
 
-The manual test checklist lives in the `Testing` file, including a Valkyrien Skies section.
-
-## Upstream project
-
-Original mod by yyon: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/grappling-hook-mod) ·
-[GitHub](https://github.com/yyon/grapplemod). Licensed GPL-3.0, as is this fork (see `COPYING`).
-
-## Credits
-
-Fork, Valkyrien Skies compatibility and Grapple Unbound by Cama.
-
-Upstream credits:
-
-- Original mod by yyon
-- 1.18 update by Nyfaria
-- Textures by Mayesnake
-- Grappling Hook Mod: Reforged, the 1.20.1 port this fork started from (authors: Yyon, Nyfaria,
-  Mayesnake, Chummycho)
-- Bug fixes: Random832, LachimHeigrim
-- Languages: Blueberryy (Russian), Neerwan (French), Eufranio (Brazilian Portuguese)
-- Sound effects: Iwan Gabovitch (double jump, CC0), Outroelison (ender staff, CC0)
-- Bug finding: Shivaxi
+Original mod by yyon ([CurseForge](https://www.curseforge.com/minecraft/mc-mods/grappling-hook-mod), [GitHub](https://github.com/yyon/grapplemod)), GPL-3.0, as is this fork (`COPYING`). Fork, Valkyrien Skies compatibility and Grapple Unbound by Cama. Upstream credits: yyon (the mod), Nyfaria (the 1.18 update), Mayesnake (textures), Grappling Hook Mod: Reforged (Yyon, Nyfaria, Mayesnake, Chummycho: the 1.20.1 port this fork started from), Random832 and LachimHeigrim (bug fixes), Blueberryy, Neerwan and Eufranio (Russian, French and Brazilian Portuguese), Iwan Gabovitch and Outroelison (sounds, CC0), Shivaxi (bug finding).
