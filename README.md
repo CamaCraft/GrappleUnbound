@@ -11,7 +11,7 @@ The jar into `mods` on the server and every client, with [Cloth Config API](http
 ## Features
 
 ### Hooks and upgrades
-The Grappling Hook, its upgrades on a Grappling Hook Modifier block (rope, swing, hook thrower, motor, smart motor, double hook, magnet, forcefield, rocket, ender staff, limits; smithing-style), the Ender Grappling Hook, the Magnetic Grappling Hook and Forcefield, Motorized and Rocket hooks, the Ender Staff, Long Fall Boots and Wallrunning Boots; the enchantments Wall Running, Double Jump and Sliding. Config `grappling_hook` (rope, thrower, motor, swing, ender staff, forcefield, magnet, double hook, rocket), `long_fall_boots`, `ender_staff`, `enchantments` (`wallrun`, `double_jump`, `slide`).
+The Grappling Hook, its upgrades on a Grappling Hook Modifier block (rope, swing, hook thrower, motor, smart motor, double hook, magnet, forcefield, rocket, ender staff, limits; smithing-style), the Ender Grappling Hook, the Magnetic Grappling Hook and Forcefield, Motorized and Rocket hooks, the Ender Staff, Long Fall Boots and Wallrunning Boots; the enchantments Wall Running, Double Jump and Sliding. Config `options.grapplinghook.custom` (`rope`, `hookthrower`, `motor`, `swing`, `enderstaff`, `forcefield`, `magnet`, `doublehook`, `rocket`), `options.longfallboots`, `options.enderstaff`, `options.enchantments` (`wallrun`, `doublejump`, `slide`).
 
 ### Keys
 Throw left and right (`leftthrow`, `rightthrow`, `boththrow`), climb (`climb`, `climbup`, `climbdown`), slow, jump and detach, motor on and off, rocket, ender launch, slide, hook config (`hookconfig`; the default collides with Full Stop's F3+V and Nice Catch's old cut-line key).
@@ -27,7 +27,7 @@ A swing, launch or wall run is simulated on the client, which tells the server w
 
 ## Configuration
 
-`config/grappleunbound.toml`: `grappling_hook` (the per-hook customisation ranges and defaults; `blocks`: `grapplingBlocks`, `grapplingNonBlocks`, `grappleBreakBlocks`; `other`: `hookaffectsentities`, `rope_snap_buffer`, `default_durability`, `rope_jump_power`, `climb_speed`, `hook_entity_damage`, the ship keys, `hook_release_distance`), `long_fall_boots` (`longfallbootsrecipe`), `ender_staff` (`ender_staff_strength`, `ender_staff_recharge`), `enchantments` (`wall_jump_up`, `wallrun_speed`, `doublejumpforce`, `slidingjumpforce`, the rarities), `other` (`override_allowflight`, `airstrafe_max_speed`), and the client's `camera` and `sounds`.
+`config/grappleunbound.toml`, the server's settings under `options`: `options.grapplinghook` (`custom`: the per-hook customisation ranges and defaults; `blocks`: `grapplingBlocks`, `grapplingNonBlocks`, `grappleBreakBlocks`; `other`: `hookaffectsentities`, `rope_snap_buffer`, `default_durability`, `rope_jump_power`, `rope_jump_at_angle`, `rope_jump_cooldown_s`, `climb_speed`, `hook_entity_damage`, `hook_entity_retract_speed`, the ship keys `hook_ship_impulse`, `hook_ship_pull_force`, `hook_ship_anchor_mass`, and `hook_release_distance`), `options.longfallboots` (`longfallbootsrecipe`), `options.enderstaff` (`ender_staff_strength`, `ender_staff_recharge`), `options.enchantments` (`wallrun`: `wall_jump_up`, `wallrun_speed` and the rest; `doublejump`: `doublejumpforce`; `slide`: `slidingjumpforce`; each with its rarity), `options.other` (`override_allowflight`, `airstrafe_max_speed`, `airstrafe_acceleration`, `dont_override_movement_in_air`); the client's own under `clientOptions`: `camera` (the wall-run tilt) and `sounds` (the volumes).
 
 ## Building and testing
 
